@@ -1,0 +1,70 @@
+import turtle
+import time,random
+
+width,height=500,500
+Colors= ['red','blue','brown','green','orange','yellow','purple','grey','pink','cyan']
+
+def num_of_racers():
+   racers=0
+
+   while True:
+      racers=input('Enter number of racers (2-10): ')
+
+      if racers.isdigit():
+         racers=int(racers)
+
+      else:
+         print('Input is not numeric...Try Again!')
+         continue
+
+      if 2<= racers <=10:
+         return racers
+
+      else:
+         print('Number is not in range 2-10 ... Try Again!')
+
+def race(colors):
+   turtles=create_turtle(color)
+
+   while True:
+      for racer in turtles:
+         distance= random.randrange(1,20)
+         racer.forward(distance)
+
+         x,y=racer.pos()
+         if y>= height //2-10:
+            return colors[turtles.index(racer)]
+
+
+
+
+def create_turtle(colors):
+   turtles=[]
+   spacingx= width//(len(colors)+1)
+   for i,color in enumerate(colors):
+      racer=turtle.Turtle()
+      racer.color(color)
+      racer.shape('turtle')
+      racer.left(90)
+      racer.penup()
+      racer.setpos(-width//2 +(i+1)* spacingx, -height//2+20)
+      racer.pendown()
+      turtles.append(racer)
+
+   return turtles
+
+
+def init_turtle():
+   screen=turtle.Screen()
+   screen.setup(width,height)
+   screen.title('Turting Racing') 
+
+racers=num_of_racers()
+init_turtle()
+random.shuffle(Colors)
+color=Colors[:racers]
+winner=race(color)
+print('The winner turtle is',winner)
+
+
+time.sleep(6)
